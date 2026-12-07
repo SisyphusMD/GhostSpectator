@@ -35,6 +35,10 @@ Use a `No tests: <reason>` line if the change can only be tested in PEAK.
 
 AGit and fork pull requests receive the standard gates. The restore and workflow-guard job
 runs after a maintainer reviews the change and opens a pull request from a branch here.
+The validation workflow also runs on pushes to `gitea-mq/**`, where the merge queue requires the
+same job under the `(push)` event. Renovate does not merge its own pull requests: it labels its
+patch and digest updates `merge-queue`, and the queue merges each once the checks pass. Other
+updates wait for a maintainer.
 Each new gate needs a passing and a failing run before it is added to branch protection.
 
 ## Break-glass

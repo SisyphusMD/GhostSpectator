@@ -109,9 +109,9 @@
       "addLabels": ["patch-update"]
     },
     {
-      "description": "Automerge patches and digests; manual workflow_dispatch cuts the release later",
+      "description": "Queue patches and digests for the merge queue; manual workflow_dispatch cuts the release later",
       "matchUpdateTypes": ["patch", "digest"],
-      "automerge": true
+      "addLabels": ["merge-queue"]
     }
   ]
 }
