@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+- Pull requests merge through the merge queue: label a green PR `merge-queue` and the queue tests it on top of `main` and merges it.
+
 - Ready for the merge queue: Validate also runs on pushes to `gitea-mq/**`, and Renovate labels its patch and digest updates `merge-queue` instead of merging them itself (#50).
 - issue-archive calls project-rules' shared workflow instead of carrying a copy of the job and script (#47).
 - The CI and AI review callers hand the owner's read-only `PROJECT_RULES_TOKEN` to the shared jobs, which will read the owner's private `.project-rules` manifest (SisyphusMD/project-rules#143).
