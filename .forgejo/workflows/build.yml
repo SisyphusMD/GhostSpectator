@@ -8,8 +8,10 @@ name: Validate
 
 on:
   pull_request:
+  # The merge queue tests each PR merged onto main on gitea-mq/<n> and requires this job there
+  # under the push event.
   push:
-    branches: [main]
+    branches: [main, 'gitea-mq/**']
 
 concurrency:
   group: validate-${{ github.ref }}
