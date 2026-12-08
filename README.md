@@ -53,3 +53,8 @@ Generated nightly from the primary Forgejo; do not edit. `json/` holds the full 
 | 47 | issue | closed | [Call project-rules' shared issue-archive workflow](items/0047-call-project-rules-shared-issue-archive-workflow.md) |
 | 48 | pull | closed | [chore(ci): call the shared issue-archive workflow](items/0048-chore-ci-call-the-shared-issue-archive-workflow.md) |
 | 49 | pull | closed | [WIP: Disposable draft to prove the shared gate checks](items/0049-wip-disposable-draft-to-prove-the-shared-gate-checks.md) |
+| 50 | issue | closed | [Join the merge queue (step 1: tests on merge branches, Renovate labels)](items/0050-join-the-merge-queue-step-1-tests-on-merge-branches-renovate.md) |
+| 51 | pull | closed | [ci: join the merge queue (Validate on merge branches, Renovate labels)](items/0051-ci-join-the-merge-queue-validate-on-merge-branches-renovate-.md) |
+| 52 | pull | closed | [ci: queue PR check runs instead of cancelling them](items/0052-ci-queue-pr-check-runs-instead-of-cancelling-them.md) |
+| 53 | issue | closed | [Merge through the merge queue](items/0053-merge-through-the-merge-queue.md) |
+| 54 | pull | closed | [docs: say pull requests merge through the merge queue](items/0054-docs-say-pull-requests-merge-through-the-merge-queue.md) |

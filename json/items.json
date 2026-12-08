@@ -1075,5 +1075,125 @@
   "state": "closed",
   "title": "WIP: Disposable draft to prove the shared gate checks",
   "user": "cody"
+ },
+ {
+  "assignees": [],
+  "body": "This repo is joining the merge queue (step 1 of the project-rules adoption order).\n\nPlan:\n- The Validate workflow also runs on pushes to `gitea-mq/**`, with its job running there rather than skipping, and a concurrency group per ref.\n- Renovate's patch and digest rule adds the `merge-queue` label instead of enabling automerge, so queued updates merge once the checks pass.\n- Contributor docs and the changelog say so.\n\nProof: the same commit merged onto main, pushed to a `gitea-mq/proof-N` branch, with the required job passing under the push event and nothing publishing.",
+  "closed_at": "2026-12-07T11:37:12-08:00",
+  "comments": [],
+  "created_at": "2026-12-07T10:56:21-08:00",
+  "kind": "issue",
+  "labels": [
+   "type:chore"
+  ],
+  "milestone": null,
+  "number": 50,
+  "state": "closed",
+  "title": "Join the merge queue (step 1: tests on merge branches, Renovate labels)",
+  "user": "cody"
+ },
+ {
+  "assignees": [],
+  "base": "main",
+  "body": "Closes #50\n\nStep 1 of joining the merge queue.\n\n- Validate also runs on pushes to `gitea-mq/**`. Its job condition is true for the push event, so it runs there and never skips; the concurrency group was already per ref.\n- Renovate's patch and digest rule adds the `merge-queue` label instead of merging by itself. No rule holds a dependency back apart from the disabled ones, which open no pull requests.\n- The restore step failed on the runner image (no libicu for the dotnet host), so dotnet now runs in invariant globalization mode.\n- CONTRIBUTING and the changelog describe the above.\n\nProof: the same commit pushed to `gitea-mq/proof-50` ran `Validate / Restore + project parse (push)` and passed; the branch is deleted. Nothing publishes: the publish workflows trigger on tags and manual dispatch only.\n",
+  "closed_at": "2026-12-07T11:37:12-08:00",
+  "comments": [
+   {
+    "body": "<!-- ai-review -->\n**AI review** of `7370b11c16`: Clean, well-scoped CI/workflow change that extends Validate to gitea-mq branches, switches Renovate from automerge to merge-queue labels, and fixes a runner-image libicu issue needed for the restore step to pass. Docs and changelog updated; proof provided in the PR description.\n\nNo findings.\n\nDisagree? Reply on this PR with your reasoning; the reviewer re-reads every reply.\n<!-- ai-review-state W10= -->",
+    "created_at": "2026-12-07T11:33:06-08:00",
+    "id": 78478,
+    "updated_at": "2026-12-07T11:33:06-08:00",
+    "user": "forgejo-actions"
+   }
+  ],
+  "created_at": "2026-12-07T11:29:07-08:00",
+  "head": "refs/pull/51/head",
+  "kind": "pull",
+  "labels": [],
+  "merge_commit_sha": "fe4d338ecc0577bfdc61ea9866db1d0796c9492b",
+  "merged": true,
+  "milestone": null,
+  "number": 51,
+  "reviews": [],
+  "state": "closed",
+  "title": "ci: join the merge queue (Validate on merge branches, Renovate labels)",
+  "user": "cody"
+ },
+ {
+  "assignees": [],
+  "base": "main",
+  "body": "Refs SisyphusMD/project-rules#183\n\nRe-copy of the shared CI caller after SisyphusMD/project-rules#202: `cancel-in-progress: false` keeps PR check runs queued instead of cancelled, because Forgejo kept re-posting a cancelled run's \"Has been cancelled\" failure over the newer green run. Copies match requires it.\n\nNo tests: copies the shared CI caller; the shared gate's Copies match check proves the copy.\n\n\nRe-run after SisyphusMD/project-rules#202 merged.",
+  "closed_at": "2026-12-07T14:18:17-08:00",
+  "comments": [
+   {
+    "body": "<!-- ai-review -->\n**AI review** of `0cf3a1f4b6`: Single-line change to `cancel-in-progress` in the CI workflow, re-copied from the shared caller after project-rules#202. The change is minimal, well-commented, correctly addresses the linked issue, and the `No tests:` justification (Copies match check validates the copy) is appropriate for a CI workflow file.\n\nNo findings.\n\nDisagree? Reply on this PR with your reasoning; the reviewer re-reads every reply.\n<!-- ai-review-state W10= -->",
+    "created_at": "2026-12-07T13:57:15-08:00",
+    "id": 79262,
+    "updated_at": "2026-12-07T14:11:47-08:00",
+    "user": "forgejo-actions"
+   }
+  ],
+  "created_at": "2026-12-07T13:48:38-08:00",
+  "head": "refs/pull/52/head",
+  "kind": "pull",
+  "labels": [],
+  "merge_commit_sha": "9263f405c8d38605c1ab48d2509175a75d9dc531",
+  "merged": true,
+  "milestone": null,
+  "number": 52,
+  "reviews": [],
+  "state": "closed",
+  "title": "ci: queue PR check runs instead of cancelling them",
+  "user": "cody"
+ },
+ {
+  "assignees": [],
+  "body": "PRs here now merge through the merge queue: required check `gitea-mq`, merged by the queue bot. This issue tracks the one-PR proof (a PR behind `main`, tested on `gitea-mq/<n>`, merged by the bot, `main` then contains its head).",
+  "closed_at": "2026-12-07T15:31:26-08:00",
+  "comments": [],
+  "created_at": "2026-12-07T14:34:50-08:00",
+  "kind": "issue",
+  "labels": [],
+  "milestone": null,
+  "number": 53,
+  "state": "closed",
+  "title": "Merge through the merge queue",
+  "user": "cody"
+ },
+ {
+  "assignees": [],
+  "base": "main",
+  "body": "Closes #53\n\nOne line in `CHANGELOG.md`. Branched one commit behind `main` on purpose: this PR is the proof that the queue tests a behind PR on `gitea-mq/<n>` and merges it.\n\nNo tests: documentation only.",
+  "closed_at": "2026-12-07T15:31:25-08:00",
+  "comments": [
+   {
+    "body": "<!-- ai-review -->\n**AI review** of `c9c774595c`: The ci.yml hunk is a three-dot diff artifact from intentionally branching one commit behind main; the net change against main is the single CHANGELOG line, matching the description and issue #53. No real problems remain.\n\n### Withdrawn\n\n- **F1** (blocking, `.forgejo/workflows/ci.yml:16`) Unrelated CI change in a docs PR (rule 7): The ci.yml hunk is not a change this PR introduces. The author confirmed it is byte-identical to main's ci.yml (blob 634b313, already merged) and appears only because the branch was cut one commit behind main on purpose as the merge-queue proof for #53. Against main's tip the net diff is the one CHANGELOG line, so rule 7 is satisfied and 'No tests: documentation only' is accurate.\n  - Reviewer: Withdrawn. The explanation is technically sound: the hunk is a three-dot diff artifact of the intentional branch topology, not a change the PR makes. The net diff against main is the single documentation line.\n- **F2** (suggestion, `CHANGELOG.md:9`) PR description does not match the diff (rule 9): The description says 'One line in CHANGELOG.md' and the net change against main is exactly that. The ci.yml hunk is a diff artifact from the branch topology, not a change the PR introduces, so the description is accurate per rule 9.\n  - Reviewer: Withdrawn. The description matches the actual net change against main. The ci.yml hunk is not a change this PR makes.\n\n\nDisagree? Reply on this PR with your reasoning; the reviewer re-reads every reply.\n<!-- ai-review-state W3siaWQiOiAiRjEiLCAiZmlsZSI6ICIuZm9yZ2Vqby93b3JrZmxvd3MvY2kueW1sIiwgImxpbmUiOiAxNiwgInNldmVyaXR5IjogImJsb2NraW5nIiwgInN0YXR1cyI6ICJ3aXRoZHJhd24iLCAidGl0bGUiOiAiVW5yZWxhdGVkIENJIGNoYW5nZSBpbiBhIGRvY3MgUFIgKHJ1bGUgNykiLCAiZGV0YWlsIjogIlRoZSBjaS55bWwgaHVuayBpcyBub3QgYSBjaGFuZ2UgdGhpcyBQUiBpbnRyb2R1Y2VzLiBUaGUgYXV0aG9yIGNvbmZpcm1lZCBpdCBpcyBieXRlLWlkZW50aWNhbCB0byBtYWluJ3MgY2kueW1sIChibG9iIDYzNGIzMTMsIGFscmVhZHkgbWVyZ2VkKSBhbmQgYXBwZWFycyBvbmx5IGJlY2F1c2UgdGhlIGJyYW5jaCB3YXMgY3V0IG9uZSBjb21taXQgYmVoaW5kIG1haW4gb24gcHVycG9zZSBhcyB0aGUgbWVyZ2UtcXVldWUgcHJvb2YgZm9yICM1My4gQWdhaW5zdCBtYWluJ3MgdGlwIHRoZSBuZXQgZGlmZiBpcyB0aGUgb25lIENIQU5HRUxPRyBsaW5lLCBzbyBydWxlIDcgaXMgc2F0aXNmaWVkIGFuZCAnTm8gdGVzdHM6IGRvY3VtZW50YXRpb24gb25seScgaXMgYWNjdXJhdGUuIiwgInJlc3BvbnNlIjogIldpdGhkcmF3bi4gVGhlIGV4cGxhbmF0aW9uIGlzIHRlY2huaWNhbGx5IHNvdW5kOiB0aGUgaHVuayBpcyBhIHRocmVlLWRvdCBkaWZmIGFydGlmYWN0IG9mIHRoZSBpbnRlbnRpb25hbCBicmFuY2ggdG9wb2xvZ3ksIG5vdCBhIGNoYW5nZSB0aGUgUFIgbWFrZXMuIFRoZSBuZXQgZGlmZiBhZ2FpbnN0IG1haW4gaXMgdGhlIHNpbmdsZSBkb2N1bWVudGF0aW9uIGxpbmUuIn0sIHsiaWQiOiAiRjIiLCAiZmlsZSI6ICJDSEFOR0VMT0cubWQiLCAibGluZSI6IDksICJzZXZlcml0eSI6ICJzdWdnZXN0aW9uIiwgInN0YXR1cyI6ICJ3aXRoZHJhd24iLCAidGl0bGUiOiAiUFIgZGVzY3JpcHRpb24gZG9lcyBub3QgbWF0Y2ggdGhlIGRpZmYgKHJ1bGUgOSkiLCAiZGV0YWlsIjogIlRoZSBkZXNjcmlwdGlvbiBzYXlzICdPbmUgbGluZSBpbiBDSEFOR0VMT0cubWQnIGFuZCB0aGUgbmV0IGNoYW5nZSBhZ2FpbnN0IG1haW4gaXMgZXhhY3RseSB0aGF0LiBUaGUgY2kueW1sIGh1bmsgaXMgYSBkaWZmIGFydGlmYWN0IGZyb20gdGhlIGJyYW5jaCB0b3BvbG9neSwgbm90IGEgY2hhbmdlIHRoZSBQUiBpbnRyb2R1Y2VzLCBzbyB0aGUgZGVzY3JpcHRpb24gaXMgYWNjdXJhdGUgcGVyIHJ1bGUgOS4iLCAicmVzcG9uc2UiOiAiV2l0aGRyYXduLiBUaGUgZGVzY3JpcHRpb24gbWF0Y2hlcyB0aGUgYWN0dWFsIG5ldCBjaGFuZ2UgYWdhaW5zdCBtYWluLiBUaGUgY2kueW1sIGh1bmsgaXMgbm90IGEgY2hhbmdlIHRoaXMgUFIgbWFrZXMuIn1d -->",
+    "created_at": "2026-12-07T14:40:36-08:00",
+    "id": 79550,
+    "updated_at": "2026-12-07T15:10:15-08:00",
+    "user": "forgejo-actions"
+   },
+   {
+    "body": "The `ci.yml` hunk is not a change this PR makes. It is byte-identical to `main`'s `.forgejo/workflows/ci.yml` (blob 634b313, merged in the earlier re-copy PR) and appears only because this branch was cut one commit behind `main` on purpose: the PR is the merge-queue proof that a behind PR is tested on `gitea-mq/<n>` and merged. Against `main` (9263f405c8) the net diff is the one documentation line, so rule 7 holds and \"No tests: documentation only\" is accurate. Without the copied file, the PR head would fail Copies match.",
+    "created_at": "2026-12-07T15:04:08-08:00",
+    "id": 79647,
+    "updated_at": "2026-12-07T15:04:08-08:00",
+    "user": "cody"
+   }
+  ],
+  "created_at": "2026-12-07T14:35:12-08:00",
+  "head": "refs/pull/54/head",
+  "kind": "pull",
+  "labels": [
+   "merge-queue"
+  ],
+  "merge_commit_sha": "1c6c6ab82be983c705fb381c5de1ffc4fe79808d",
+  "merged": true,
+  "milestone": null,
+  "number": 54,
+  "reviews": [],
+  "state": "closed",
+  "title": "docs: say pull requests merge through the merge queue",
+  "user": "cody"
  }
 ]
