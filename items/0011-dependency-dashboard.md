@@ -51,7 +51,7 @@ This repository currently has no open or pending branches.
 
 <details><summary>global.json (1)</summary>
 
- - `dotnet-sdk 11.0.100`
+ - `dotnet-sdk 11.0.101`
 
 </details>
 

@@ -58,3 +58,4 @@ Generated nightly from the primary Forgejo; do not edit. `json/` holds the full 
 | 52 | pull | closed | [ci: queue PR check runs instead of cancelling them](items/0052-ci-queue-pr-check-runs-instead-of-cancelling-them.md) |
 | 53 | issue | closed | [Merge through the merge queue](items/0053-merge-through-the-merge-queue.md) |
 | 54 | pull | closed | [docs: say pull requests merge through the merge queue](items/0054-docs-say-pull-requests-merge-through-the-merge-queue.md) |
+| 55 | pull | closed | [chore(deps): update dependency dotnet-sdk to v11.0.101](items/0055-chore-deps-update-dependency-dotnet-sdk-to-v11-0-101.md) |

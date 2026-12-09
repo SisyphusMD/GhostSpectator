@@ -186,7 +186,7 @@
  },
  {
   "assignees": [],
-  "body": "This issue lists Renovate updates and detected dependencies. Read the [Dependency Dashboard](https://docs.renovatebot.com/key-concepts/dashboard/) docs to learn more.\n\nThis repository currently has no open or pending branches.\n\n## Detected Dependencies\n\n<details><summary>github-actions (3)</summary>\n<blockquote>\n\n<details><summary>.forgejo/workflows/build.yml (1)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n\n</details>\n\n<details><summary>.forgejo/workflows/publish-release.yml (1)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n\n</details>\n\n<details><summary>.forgejo/workflows/publish.yml (3)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n\n</details>\n\n</blockquote>\n</details>\n\n<details><summary>nuget (2)</summary>\n<blockquote>\n\n<details><summary>Directory.Build.targets (6)</summary>\n\n - `BepInEx.Core 5.4.21`\n - `PolySharp 1.17.1`\n - `Hamunii.BepInEx.AutoPlugin 2.1.*`\n - `BepInEx.AssemblyPublicizer.MSBuild 0.4.3`\n - `BepInEx.Analyzers 1.*`\n - `ThunderPipe.Sdk 1.0.0`\n\n</details>\n\n<details><summary>global.json (1)</summary>\n\n - `dotnet-sdk 11.0.100`\n\n</details>\n\n</blockquote>\n</details>\n\n<details><summary>regex (3)</summary>\n<blockquote>\n\n<details><summary>.forgejo/workflows/publish.yml (1)</summary>\n\n - `tcli 0.2.4`\n\n</details>\n\n<details><summary>src/GhostSpectator/GhostSpectator.csproj (1)</summary>\n\n - `BepInEx/BepInExPack_PEAK 5.4.75301`\n\n</details>\n\n<details><summary>thunderstore.toml (1)</summary>\n\n - `BepInEx/BepInExPack_PEAK 5.4.75301`\n\n</details>\n\n</blockquote>\n</details>\n\n",
+  "body": "This issue lists Renovate updates and detected dependencies. Read the [Dependency Dashboard](https://docs.renovatebot.com/key-concepts/dashboard/) docs to learn more.\n\nThis repository currently has no open or pending branches.\n\n## Detected Dependencies\n\n<details><summary>github-actions (3)</summary>\n<blockquote>\n\n<details><summary>.forgejo/workflows/build.yml (1)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n\n</details>\n\n<details><summary>.forgejo/workflows/publish-release.yml (1)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n\n</details>\n\n<details><summary>.forgejo/workflows/publish.yml (3)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n\n</details>\n\n</blockquote>\n</details>\n\n<details><summary>nuget (2)</summary>\n<blockquote>\n\n<details><summary>Directory.Build.targets (6)</summary>\n\n - `BepInEx.Core 5.4.21`\n - `PolySharp 1.17.1`\n - `Hamunii.BepInEx.AutoPlugin 2.1.*`\n - `BepInEx.AssemblyPublicizer.MSBuild 0.4.3`\n - `BepInEx.Analyzers 1.*`\n - `ThunderPipe.Sdk 1.0.0`\n\n</details>\n\n<details><summary>global.json (1)</summary>\n\n - `dotnet-sdk 11.0.101`\n\n</details>\n\n</blockquote>\n</details>\n\n<details><summary>regex (3)</summary>\n<blockquote>\n\n<details><summary>.forgejo/workflows/publish.yml (1)</summary>\n\n - `tcli 0.2.4`\n\n</details>\n\n<details><summary>src/GhostSpectator/GhostSpectator.csproj (1)</summary>\n\n - `BepInEx/BepInExPack_PEAK 5.4.75301`\n\n</details>\n\n<details><summary>thunderstore.toml (1)</summary>\n\n - `BepInEx/BepInExPack_PEAK 5.4.75301`\n\n</details>\n\n</blockquote>\n</details>\n\n",
   "closed_at": null,
   "comments": [],
   "created_at": "2026-08-09T18:36:16-07:00",
@@ -1195,5 +1195,34 @@
   "state": "closed",
   "title": "docs: say pull requests merge through the merge queue",
   "user": "cody"
+ },
+ {
+  "assignees": [],
+  "base": "main",
+  "body": "This PR contains the following updates:\n\n| Package | Type | Update | Change |\n|---|---|---|---|\n| [dotnet-sdk](https://github.com/dotnet/sdk) | dotnet-sdk | patch | `11.0.100` → `11.0.101` |\n\n---\n\n### Release Notes\n\n<details>\n<summary>dotnet/sdk (dotnet-sdk)</summary>\n\n### [`v11.0.101`](https://github.com/dotnet/sdk/compare/v11.0.100-rc.3.26522.148...v11.0.101)\n\n[Compare Source](https://github.com/dotnet/sdk/compare/v11.0.100-rc.3.26522.148...v11.0.101)\n\n</details>\n\n---\n\n### Configuration\n\n📅 **Schedule**: (UTC)\n\n- Branch creation\n  - At any time (no schedule defined)\n- Automerge\n  - At any time (no schedule defined)\n\n🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.\n\n♻ **Rebasing**: Whenever PR is behind base branch, or you tick the rebase/retry checkbox.\n\n🔕 **Ignore**: Close this PR and you won't be reminded about this update again.\n\n---\n\n - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box\n\n---\n\nRefs #25: standing issue for dependency updates.\n<!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS4yNC4zIiwibGFiZWxzIjpbImRvdG5ldC1zZGsiLCJtZXJnZS1xdWV1ZSIsInBhdGNoLXVwZGF0ZSJdLCJ0YXJnZXRCcmFuY2giOiJtYWluIiwidXBkYXRlZEluVmVyIjoiNDUuMjQuMyJ9-->\n",
+  "closed_at": "2026-12-09T00:02:31-08:00",
+  "comments": [
+   {
+    "body": "<!-- ai-review -->\n**AI review** of `8dacc5d0cb`: Standard Renovate patch bump of the .NET SDK pin in global.json (11.0.100 → 11.0.101), linked to the standing dependency-update issue #25 and labelled for the merge queue. The one-line diff is correct and minimal.\n\nNo findings.\n\nDisagree? Reply on this PR with your reasoning; the reviewer re-reads every reply.\n<!-- ai-review-state W10= -->",
+    "created_at": "2026-12-09T00:02:11-08:00",
+    "id": 83517,
+    "updated_at": "2026-12-09T00:02:11-08:00",
+    "user": "forgejo-actions"
+   }
+  ],
+  "created_at": "2026-12-09T00:00:57-08:00",
+  "head": "refs/pull/55/head",
+  "kind": "pull",
+  "labels": [
+   "merge-queue"
+  ],
+  "merge_commit_sha": "e4ce18b07b86ca5dd3e1128ce37480c49684ec6c",
+  "merged": true,
+  "milestone": null,
+  "number": 55,
+  "reviews": [],
+  "state": "closed",
+  "title": "chore(deps): update dependency dotnet-sdk to v11.0.101",
+  "user": "renovate"
  }
 ]
