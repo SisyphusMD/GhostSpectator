@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+- Workflows no longer carry the `permissions` field, which Forgejo ignores and warns about (#56).
 - Pull requests merge through the merge queue: label a green PR `merge-queue` and the queue tests it on top of `main` and merges it.
 
 - Ready for the merge queue: Validate also runs on pushes to `gitea-mq/**`, and Renovate labels its patch and digest updates `merge-queue` instead of merging them itself (#50).

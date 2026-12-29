@@ -151,8 +151,6 @@ jobs:
     name: Reconcile releases (forgejo cluster + NAS + github)
     needs: validate
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     outputs:
       cluster-failures: ${{ steps.reconcile.outputs.cluster-failures }}
       nas-failures: ${{ steps.reconcile.outputs.nas-failures }}
