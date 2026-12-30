@@ -5,12 +5,6 @@
 
 This issue lists Renovate updates and detected dependencies. Read the [Dependency Dashboard](https://docs.renovatebot.com/key-concepts/dashboard/) docs to learn more.
 
-## Repository Problems
-
-Renovate tried to run on this repository, but found these problems.
-
- - ⚠️ WARN: Redis cache connection error
-
 This repository currently has no open or pending branches.
 
 ## Detected Dependencies

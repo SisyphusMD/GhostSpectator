@@ -186,7 +186,7 @@
  },
  {
   "assignees": [],
-  "body": "This issue lists Renovate updates and detected dependencies. Read the [Dependency Dashboard](https://docs.renovatebot.com/key-concepts/dashboard/) docs to learn more.\n\n## Repository Problems\n\nRenovate tried to run on this repository, but found these problems.\n\n - ⚠️ WARN: Redis cache connection error\n\nThis repository currently has no open or pending branches.\n\n## Detected Dependencies\n\n<details><summary>github-actions (3)</summary>\n<blockquote>\n\n<details><summary>.forgejo/workflows/build.yml (1)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n\n</details>\n\n<details><summary>.forgejo/workflows/publish-release.yml (1)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n\n</details>\n\n<details><summary>.forgejo/workflows/publish.yml (3)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n\n</details>\n\n</blockquote>\n</details>\n\n<details><summary>nuget (2)</summary>\n<blockquote>\n\n<details><summary>Directory.Build.targets (6)</summary>\n\n - `BepInEx.Core 5.4.21`\n - `PolySharp 1.17.1`\n - `Hamunii.BepInEx.AutoPlugin 2.1.*`\n - `BepInEx.AssemblyPublicizer.MSBuild 0.4.3`\n - `BepInEx.Analyzers 1.*`\n - `ThunderPipe.Sdk 1.0.0`\n\n</details>\n\n<details><summary>global.json (1)</summary>\n\n - `dotnet-sdk 11.0.101`\n\n</details>\n\n</blockquote>\n</details>\n\n<details><summary>regex (3)</summary>\n<blockquote>\n\n<details><summary>.forgejo/workflows/publish.yml (1)</summary>\n\n - `tcli 0.2.4`\n\n</details>\n\n<details><summary>src/GhostSpectator/GhostSpectator.csproj (1)</summary>\n\n - `BepInEx/BepInExPack_PEAK 5.4.75301`\n\n</details>\n\n<details><summary>thunderstore.toml (1)</summary>\n\n - `BepInEx/BepInExPack_PEAK 5.4.75301`\n\n</details>\n\n</blockquote>\n</details>\n\n",
+  "body": "This issue lists Renovate updates and detected dependencies. Read the [Dependency Dashboard](https://docs.renovatebot.com/key-concepts/dashboard/) docs to learn more.\n\nThis repository currently has no open or pending branches.\n\n## Detected Dependencies\n\n<details><summary>github-actions (3)</summary>\n<blockquote>\n\n<details><summary>.forgejo/workflows/build.yml (1)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n\n</details>\n\n<details><summary>.forgejo/workflows/publish-release.yml (1)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n\n</details>\n\n<details><summary>.forgejo/workflows/publish.yml (3)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n\n</details>\n\n</blockquote>\n</details>\n\n<details><summary>nuget (2)</summary>\n<blockquote>\n\n<details><summary>Directory.Build.targets (6)</summary>\n\n - `BepInEx.Core 5.4.21`\n - `PolySharp 1.17.1`\n - `Hamunii.BepInEx.AutoPlugin 2.1.*`\n - `BepInEx.AssemblyPublicizer.MSBuild 0.4.3`\n - `BepInEx.Analyzers 1.*`\n - `ThunderPipe.Sdk 1.0.0`\n\n</details>\n\n<details><summary>global.json (1)</summary>\n\n - `dotnet-sdk 11.0.101`\n\n</details>\n\n</blockquote>\n</details>\n\n<details><summary>regex (3)</summary>\n<blockquote>\n\n<details><summary>.forgejo/workflows/publish.yml (1)</summary>\n\n - `tcli 0.2.4`\n\n</details>\n\n<details><summary>src/GhostSpectator/GhostSpectator.csproj (1)</summary>\n\n - `BepInEx/BepInExPack_PEAK 5.4.75301`\n\n</details>\n\n<details><summary>thunderstore.toml (1)</summary>\n\n - `BepInEx/BepInExPack_PEAK 5.4.75301`\n\n</details>\n\n</blockquote>\n</details>\n\n",
   "closed_at": null,
   "comments": [],
   "created_at": "2026-08-09T18:36:16-07:00",
@@ -1224,5 +1224,50 @@
   "state": "closed",
   "title": "chore(deps): update dependency dotnet-sdk to v11.0.101",
   "user": "renovate"
+ },
+ {
+  "assignees": [],
+  "body": "Forgejo does not support the `permissions` field in workflows. It ignores the field and shows a warning on every run.\n\nStill there: `build.yml`, `publish.yml`.\n\n**Done when** no workflow under `.forgejo/workflows` has the field. Nothing needs a grant in its place, because the field never did anything here. Workflows under `.github/` keep it, since GitHub uses it.",
+  "closed_at": "2026-12-29T21:28:17-08:00",
+  "comments": [],
+  "created_at": "2026-12-29T13:34:40-08:00",
+  "kind": "issue",
+  "labels": [
+   "type:chore"
+  ],
+  "milestone": null,
+  "number": 56,
+  "state": "closed",
+  "title": "Remove the permissions field that Forgejo ignores from workflows",
+  "user": "cody"
+ },
+ {
+  "assignees": [],
+  "base": "main",
+  "body": "Closes #56.\n\nForgejo does not support `permissions` in workflows: it ignores the field and shows a warning on every run. This removes it from `build.yml`, `publish.yml`. No job changes what it does or may do.\n\nWorkflows under `.github/` are left alone, because GitHub does use the field there.\n\nNo tests: only an ignored field is removed.\n",
+  "closed_at": "2026-12-29T21:28:17-08:00",
+  "comments": [
+   {
+    "body": "<!-- ai-review -->\n**AI review** of `e919ad19f9`: Clean, minimal removal of the Forgejo-ignored `permissions` field from two workflow files, with a CHANGELOG entry. The change matches issue #56 exactly, the diff is small, and the `No tests:` justification is appropriate since the field had no effect under Forgejo.\n\nNo findings.\n\nDisagree? Reply on this PR with your reasoning; the reviewer re-reads every reply.\n<!-- ai-review-state W10= -->",
+    "created_at": "2026-12-29T21:27:50-08:00",
+    "id": 149331,
+    "updated_at": "2026-12-29T21:27:50-08:00",
+    "user": "forgejo-actions"
+   }
+  ],
+  "created_at": "2026-12-29T21:27:37-08:00",
+  "head": "chore/workflow-permissions",
+  "kind": "pull",
+  "labels": [
+   "merge-queue"
+  ],
+  "merge_commit_sha": "5fecf67e38dbf2d2f2ef9b72c7f303c211faa510",
+  "merged": true,
+  "milestone": null,
+  "number": 57,
+  "reviews": [],
+  "state": "closed",
+  "title": "chore(ci): drop the workflow permissions field (Forgejo ignores it and warns on every run, #56)",
+  "user": "cody"
  }
 ]

@@ -59,3 +59,5 @@ Generated nightly from the primary Forgejo; do not edit. `json/` holds the full 
 | 53 | issue | closed | [Merge through the merge queue](items/0053-merge-through-the-merge-queue.md) |
 | 54 | pull | closed | [docs: say pull requests merge through the merge queue](items/0054-docs-say-pull-requests-merge-through-the-merge-queue.md) |
 | 55 | pull | closed | [chore(deps): update dependency dotnet-sdk to v11.0.101](items/0055-chore-deps-update-dependency-dotnet-sdk-to-v11-0-101.md) |
+| 56 | issue | closed | [Remove the permissions field that Forgejo ignores from workflows](items/0056-remove-the-permissions-field-that-forgejo-ignores-from-workf.md) |
+| 57 | pull | closed | [chore(ci): drop the workflow permissions field (Forgejo ignores it and warns on every run, #56)](items/0057-chore-ci-drop-the-workflow-permissions-field-forgejo-ignores.md) |
