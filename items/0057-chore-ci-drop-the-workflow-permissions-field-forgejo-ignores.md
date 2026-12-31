@@ -2,7 +2,7 @@
 
 - Kind: pull, state: closed, by cody, created 2026-12-29T21:27:37-08:00
 - Labels: merge-queue; milestone: none
-- chore/workflow-permissions -> main, merged: True
+- refs/pull/57/head -> main, merged: True
 
 Closes #56.
 
